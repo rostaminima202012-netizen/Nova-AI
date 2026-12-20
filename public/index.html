@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nava AI | تبدیل صدا</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #0b1020;
+      color: white;
+      padding: 25px 15px;
+    }
+    main {
+      max-width: 520px;
+      margin: 35px auto;
+      background: #151d32;
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid #293653;
+    }
+    h1 { text-align: center; color: #8b9cff; }
+    p { text-align: center; color: #b8c2d8; line-height: 2; }
+    label { display: block; margin: 22px 0 10px; }
+    input[type=file] {
+      width: 100%;
+      padding: 12px;
+      background: #202b45;
+      color: white;
+      border-radius: 10px;
+    }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #6578ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .consent { margin-top: 20px; line-height: 2; }
+    #result { margin-top: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Nava AI</h1>
+    <p>تبدیل صدای هوشمند با کمک هوش مصنوعی</p>
+
+    <form id="convertForm">
+      <label>۱. فایل صدای اصلی:</label>
+      <input type="file" name="sourceAudio"
+        accept="audio/*" required>
+
+      <label>۲. فایل صدای مرجع:</label>
+      <input type="file" name="referenceAudio"
+        accept="audio/*" required>
+
+      <div class="consent">
+        <input type="checkbox" id="permission" required>
+        <label for="permission" style="display:inline">
+          اجازه صاحب صدای مرجع را برای استفاده از صدای او دارم.
+        </label>
+      </div>
+
+      <button type="submit">شروع تبدیل صدا</button>
+    </form>
+
+    <div id="result"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("convertForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const data = new FormData(form);
+      data.append("permission", "yes");
+
+      result.textContent = "در حال ارسال فایل‌ها...";
+
+      try {
+        const response = await fetch("/api/convert", {
+          method: "POST",
+          body: data
+        });
+
+        const answer = await response.json();
+        result.textContent = answer.message;
+      } catch {
+        result.textContent = "ارتباط با سرور برقرار نشد.";
+      }
+    });
+  </script>
+</body>
+</html>
