@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+
+main {
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #151d32;
+  border-radius: 20px;
+}
+
+h1 {
+  color: #8b9cff;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
